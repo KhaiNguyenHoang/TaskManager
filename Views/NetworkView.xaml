@@ -1,0 +1,150 @@
+<UserControl x:Class="TaskManager.Views.NetworkView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:TaskManager"
+             mc:Ignorable="d" 
+             d:DesignHeight="600" d:DesignWidth="1000">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="White" CornerRadius="10" Padding="20" Margin="0,0,0,20">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="Network Monitor" FontSize="28" FontWeight="Bold" 
+                               Foreground="#2196F3" Margin="0,0,0,5"/>
+                    <TextBlock Text="Monitor network interfaces and connections" FontSize="14" 
+                               Foreground="#666666"/>
+                </StackPanel>
+                
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="Refresh" Command="{Binding RefreshNetworkCommand}" 
+                            Style="{StaticResource ModernButton}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Network Status -->
+        <Border Grid.Row="1" Background="White" CornerRadius="10" Padding="20" Margin="0,0,0,20">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <TextBlock Grid.Column="0" Text="{Binding OverallStatus}" 
+                           FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                
+                <TextBlock Grid.Column="1" 
+                           Text="{Binding FormattedTotalBytesSent, StringFormat='Sent: {0}'}" 
+                           VerticalAlignment="Center" Margin="0,0,20,0"/>
+                
+                <TextBlock Grid.Column="2" 
+                           Text="{Binding FormattedTotalBytesReceived, StringFormat='Received: {0}'}" 
+                           VerticalAlignment="Center"/>
+            </Grid>
+        </Border>
+
+        <!-- Network Interfaces -->
+        <Border Grid.Row="2" Background="White" CornerRadius="10" Margin="0,0,0,20">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header -->
+                <Border Grid.Row="0" Background="#F8F9FA" CornerRadius="10,10,0,0" Padding="15">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="100"/>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        
+                        <TextBlock Grid.Column="0" Text="Interface Name" FontWeight="Bold"/>
+                        <TextBlock Grid.Column="1" Text="Status" FontWeight="Bold"/>
+                        <TextBlock Grid.Column="2" Text="IP Address" FontWeight="Bold"/>
+                        <TextBlock Grid.Column="3" Text="Bytes Sent" FontWeight="Bold"/>
+                        <TextBlock Grid.Column="4" Text="Bytes Received" FontWeight="Bold"/>
+                        <TextBlock Grid.Column="5" Text="Type" FontWeight="Bold"/>
+                    </Grid>
+                </Border>
+
+                <!-- Network Interfaces List -->
+                <ListBox Grid.Row="1" ItemsSource="{Binding NetworkInterfaces}" 
+                         SelectedItem="{Binding SelectedInterface}"
+                         Background="Transparent" BorderThickness="0"
+                         ScrollViewer.VerticalScrollBarVisibility="Auto">
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <Border Margin="0,1" Padding="15" 
+                                    BorderThickness="0,0,0,1" BorderBrush="#E0E0E0">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="100"/>
+                                        <ColumnDefinition Width="120"/>
+                                        <ColumnDefinition Width="120"/>
+                                        <ColumnDefinition Width="120"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    
+                                    <!-- Interface Name -->
+                                    <TextBlock Grid.Column="0" Text="{Binding Name}" 
+                                               FontWeight="SemiBold" VerticalAlignment="Center"/>
+                                    
+                                    <!-- Status -->
+                                    <Border Grid.Column="1" Background="LightGreen" 
+                                            CornerRadius="10" Padding="5,2" Margin="2" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding Status}" HorizontalAlignment="Center" 
+                                                   Foreground="White" FontSize="10" FontWeight="SemiBold"/>
+                                    </Border>
+                                    
+                                    <!-- IP Address -->
+                                    <TextBlock Grid.Column="2" Text="{Binding IpAddress}" 
+                                               VerticalAlignment="Center" FontFamily="Consolas"/>
+                                    
+                                    <!-- Bytes Sent -->
+                                    <TextBlock Grid.Column="3" Text="{Binding FormattedBytesSent}" 
+                                               VerticalAlignment="Center" FontFamily="Consolas"/>
+                                    
+                                    <!-- Bytes Received -->
+                                    <TextBlock Grid.Column="4" Text="{Binding FormattedBytesReceived}" 
+                                               VerticalAlignment="Center" FontFamily="Consolas"/>
+                                    
+                                    <!-- Type -->
+                                    <TextBlock Grid.Column="5" Text="{Binding Type}" 
+                                               VerticalAlignment="Center" FontSize="11" 
+                                               Foreground="#666666"/>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+            </Grid>
+        </Border>
+
+        <!-- Status Bar -->
+        <Border Grid.Row="3" Background="White" CornerRadius="10" Padding="15">
+            <TextBlock Text="Network monitoring active" VerticalAlignment="Center"/>
+        </Border>
+    </Grid>
+</UserControl> 
