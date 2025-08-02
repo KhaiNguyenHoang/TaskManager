@@ -180,4 +180,4 @@ public void Dispose()
 
 ---
 
-**Note**: This application now provides **real WiFi functionality** with **optimized performance** to address user concerns about lag and fake WiFi data. The app scans for actual networks and allows real connections with proper password authentication. 
+**Note**: This application now provides **real WiFi functionality** with **optimized performance** to address user concerns about lag and fake WiFi data. The app scans for actual networks and allows real connections with proper password authentication. "# TaskManager" 
